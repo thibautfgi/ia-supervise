@@ -1,0 +1,67 @@
+@if (destination(); as d) {
+  <article class="detail">
+    <!-- Hero video -->
+    <section class="detail__hero">
+      <video
+        class="detail__video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        [poster]="d.image"
+      >
+        <source [src]="d.video" type="video/mp4" />
+      </video>
+      <div class="detail__scrim"></div>
+
+      <div class="container detail__hero-content">
+        <a routerLink="/" fragment="destinations" class="detail__back">&larr; Toutes les destinations</a>
+        <span class="eyebrow">{{ d.era }}</span>
+        <h1>{{ d.name }}</h1>
+        <p class="detail__tagline">{{ d.tagline }}</p>
+      </div>
+    </section>
+
+    <!-- Contenu -->
+    <section class="section">
+      <div class="container detail__grid">
+        <div class="detail__main" appReveal>
+          <h2>L'experience</h2>
+          <p class="text-muted detail__desc">{{ d.description }}</p>
+
+          <h3 class="detail__highlights-title">Temps forts du voyage</h3>
+          <ul class="detail__highlights">
+            @for (h of d.highlights; track h) {
+              <li>{{ h }}</li>
+            }
+          </ul>
+        </div>
+
+        <aside class="detail__aside" appReveal>
+          <div class="detail__card">
+            <span class="detail__price-label">A partir de</span>
+            <div class="detail__price">{{ formatPrice(d.priceEuro) }} &euro;<span>/ pers.</span></div>
+            <ul class="detail__meta">
+              <li><span>Duree</span><strong>{{ d.durationDays }} jours</strong></li>
+              <li><span>Epoque</span><strong>{{ d.era }}</strong></li>
+              <li><span>Encadrement</span><strong>Guides experts</strong></li>
+            </ul>
+            <a routerLink="/" fragment="reservation" class="btn btn-primary detail__cta">Reserver ce voyage</a>
+            <a routerLink="/" fragment="quiz" class="btn btn-ghost detail__cta">Hesiter ? Demander conseil</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </article>
+}
+
+@if (notFound()) {
+  <section class="section detail__notfound">
+    <div class="container">
+      <h2>Destination introuvable</h2>
+      <p class="text-muted">Cette epoque n'existe pas (encore) dans notre catalogue.</p>
+      <a routerLink="/" class="btn btn-primary">Retour a l'accueil</a>
+    </div>
+  </section>
+}

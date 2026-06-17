@@ -1,0 +1,22 @@
+<section class="section faq" id="faq">
+  <div class="container faq__container">
+    <div class="faq__head" appReveal>
+      <span class="eyebrow">Questions frequentes</span>
+      <h2>Tout savoir avant de partir</h2>
+    </div>
+
+    <div class="faq__list" appReveal>
+      @for (item of items; track item.q; let i = $index) {
+        <div class="faq__item" [class.open]="openIndex() === i">
+          <button class="faq__q" (click)="toggle(i)" [attr.aria-expanded]="openIndex() === i">
+            <span>{{ item.q }}</span>
+            <span class="faq__icon">+</span>
+          </button>
+          <div class="faq__a">
+            <p>{{ item.a }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

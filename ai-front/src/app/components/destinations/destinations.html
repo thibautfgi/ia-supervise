@@ -1,0 +1,43 @@
+<section class="section destinations" id="destinations">
+  <div class="container">
+    <div class="destinations__head" appReveal>
+      <span class="eyebrow">Nos destinations temporelles</span>
+      <h2>Trois epoques, trois mondes a explorer</h2>
+      <p class="text-muted">
+        Chaque voyage est concu comme une experience immersive, encadree par nos
+        guides experts. Choisissez l'ere qui fera battre votre coeur.
+      </p>
+    </div>
+
+    <div class="destinations__grid">
+      @for (dest of destinations(); track dest.id; let i = $index) {
+        <article class="card" appReveal [style.transition-delay.ms]="i * 120">
+          <a [routerLink]="['/destination', dest.id]" class="card__link">
+            <div class="card__media">
+              <img
+                [src]="dest.image"
+                [alt]="dest.name"
+                loading="lazy"
+                decoding="async"
+                width="600"
+                height="800"
+              />
+              <span class="card__era">{{ dest.era }}</span>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">{{ dest.name }}</h3>
+              <p class="card__tagline">{{ dest.tagline }}</p>
+              <div class="card__footer">
+                <span class="card__price">
+                  des <strong>{{ formatPrice(dest.priceEuro) }} &euro;</strong>
+                  <span class="card__price-unit">/ pers.</span>
+                </span>
+                <span class="card__cta">Explorer &rarr;</span>
+              </div>
+            </div>
+          </a>
+        </article>
+      }
+    </div>
+  </div>
+</section>

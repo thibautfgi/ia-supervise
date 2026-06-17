@@ -1,0 +1,59 @@
+<section class="section quiz" id="quiz">
+  <div class="container">
+    <div class="quiz__head" appReveal>
+      <span class="eyebrow">Conseil personnalise par IA</span>
+      <h2>Quelle epoque est faite pour vous ?</h2>
+      <p class="text-muted">
+        Repondez a 4 questions : notre moteur analyse votre profil et vous recommande
+        la destination temporelle ideale.
+      </p>
+    </div>
+
+    <div class="quiz__panel" appReveal>
+      @if (!result() && !loading()) {
+        <div class="quiz__progress">
+          <div class="quiz__progress-bar" [style.width.%]="progress()"></div>
+        </div>
+        <span class="quiz__count">Question {{ step() + 1 }} / {{ questions.length }}</span>
+
+        <h3 class="quiz__question">{{ currentQuestion().text }}</h3>
+
+        <div class="quiz__options">
+          @for (opt of currentQuestion().options; track opt.label) {
+            <button class="quiz__option" (click)="choose(opt.profile)">
+              {{ opt.label }}
+              <span class="quiz__option-arrow">&rarr;</span>
+            </button>
+          }
+        </div>
+      }
+
+      @if (loading()) {
+        <div class="quiz__loading">
+          <div class="spinner"></div>
+          <p>Analyse de votre profil en cours...</p>
+        </div>
+      }
+
+      @if (result(); as r) {
+        <div class="quiz__result">
+          <span class="eyebrow">Votre destination ideale</span>
+          <div class="quiz__result-card">
+            <img [src]="r.destination.image" [alt]="r.destination.name" loading="lazy" />
+            <div class="quiz__result-body">
+              <span class="quiz__match">Compatibilite {{ r.score }}%</span>
+              <h3>{{ r.destination.name }}</h3>
+              <p class="text-muted">{{ r.explanation }}</p>
+              <div class="quiz__result-actions">
+                <a [routerLink]="['/destination', r.destination.id]" class="btn btn-primary"
+                  >Decouvrir cette destination</a
+                >
+                <button class="btn btn-ghost" (click)="restart()">Refaire le quiz</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,43 @@
+<app-hero />
+
+<!-- Presentation de l'agence -->
+<section class="section about" id="agence">
+  <div class="container about__grid">
+    <div class="about__text" appReveal>
+      <span class="eyebrow">L'agence</span>
+      <h2>Le luxe d'une autre epoque, vraiment vecue</h2>
+      <p class="text-muted">
+        TimeTravel Agency est la premiere agence de voyage temporel de luxe. Nous ne
+        vendons pas des billets : nous orchestrons des experiences integrales a travers
+        les siecles. Chaque itineraire est compose sur-mesure, encadre par des guides
+        historiens et securise par notre technologie de pointe.
+      </p>
+      <p class="text-muted">
+        De l'effervescence de la Belle Epoque aux confins de la prehistoire, nos
+        voyageurs ne visitent pas l'histoire : ils la vivent.
+      </p>
+
+      <div class="about__stats">
+        @for (stat of stats; track stat.label) {
+          <div class="stat">
+            <span class="stat__value">{{ stat.value }}</span>
+            <span class="stat__label">{{ stat.label }}</span>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="about__media" appReveal>
+      <img src="assets/images/florence.jpg" alt="Florence Renaissance" loading="lazy" />
+      <div class="about__media-badge">
+        <span>&#9716;</span>
+        Voyages depuis<br /><strong>l'an 2089</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<app-destinations />
+<app-quiz />
+<app-reservation />
+<app-faq />

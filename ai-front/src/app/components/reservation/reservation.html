@@ -1,0 +1,104 @@
+<section class="section reservation" id="reservation">
+  <div class="container">
+    <div class="reservation__grid">
+      <div class="reservation__intro" appReveal>
+        <span class="eyebrow">Reservation</span>
+        <h2>Reservez votre saut dans le temps</h2>
+        <p class="text-muted">
+          Selectionnez votre destination et vos dates. La validation est instantanee :
+          un agent temporel vous recontacte sous 24h pour le briefing de securite.
+        </p>
+        <ul class="reservation__perks">
+          <li>Guides experts et combinaison temporelle incluses</li>
+          <li>Assurance paradoxe et retour garanti</li>
+          <li>Annulation gratuite jusqu'a 48h avant le depart</li>
+        </ul>
+      </div>
+
+      <div class="reservation__formwrap" appReveal>
+        @if (!confirmation()) {
+          <form class="reservation__form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+            <div class="field">
+              <label for="fullName">Nom complet</label>
+              <input id="fullName" type="text" formControlName="fullName" placeholder="Ada Lovelace" />
+              @if (control('fullName').touched && control('fullName').invalid) {
+                <small class="field__error">Veuillez saisir votre nom (2 caracteres min).</small>
+              }
+            </div>
+
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" type="email" formControlName="email" placeholder="vous@exemple.com" />
+              @if (control('email').touched && control('email').invalid) {
+                <small class="field__error">Email invalide.</small>
+              }
+            </div>
+
+            <div class="field">
+              <label for="destinationId">Destination</label>
+              <select id="destinationId" formControlName="destinationId">
+                <option value="" disabled>Choisissez une epoque</option>
+                @for (d of destinations(); track d.id) {
+                  <option [value]="d.id">{{ d.name }} — {{ d.era }}</option>
+                }
+              </select>
+              @if (control('destinationId').touched && control('destinationId').invalid) {
+                <small class="field__error">Selectionnez une destination.</small>
+              }
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="departureDate">Date de depart</label>
+                <input
+                  id="departureDate"
+                  type="date"
+                  formControlName="departureDate"
+                  [min]="today"
+                />
+                @if (control('departureDate').touched && control('departureDate').invalid) {
+                  <small class="field__error">Choisissez une date.</small>
+                }
+              </div>
+
+              <div class="field">
+                <label for="travelers">Voyageurs</label>
+                <input id="travelers" type="number" formControlName="travelers" min="1" max="8" />
+                @if (control('travelers').touched && control('travelers').invalid) {
+                  <small class="field__error">Entre 1 et 8 voyageurs.</small>
+                }
+              </div>
+            </div>
+
+            @if (serverError()) {
+              <p class="form__server-error">{{ serverError() }}</p>
+            }
+
+            <button type="submit" class="btn btn-primary reservation__submit" [disabled]="submitting()">
+              {{ submitting() ? 'Validation...' : 'Confirmer ma reservation' }}
+            </button>
+          </form>
+        } @else {
+          <div class="confirmation">
+            <div class="confirmation__check">&#10003;</div>
+            <h3>Reservation confirmee !</h3>
+            <p class="confirmation__num">
+              N&deg; de confirmation : <strong>{{ confirmation()!.confirmationNumber }}</strong>
+            </p>
+            <ul class="confirmation__details">
+              <li><span>Destination</span><strong>{{ confirmation()!.destinationName }}</strong></li>
+              <li><span>Depart</span><strong>{{ confirmation()!.departureDate }}</strong></li>
+              <li><span>Voyageurs</span><strong>{{ confirmation()!.travelers }}</strong></li>
+              <li>
+                <span>Total</span>
+                <strong>{{ confirmation()!.totalPriceEuro.toLocaleString('fr-FR') }} &euro;</strong>
+              </li>
+            </ul>
+            <p class="text-muted">{{ confirmation()!.message }}</p>
+            <button class="btn btn-ghost" (click)="reset()">Nouvelle reservation</button>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

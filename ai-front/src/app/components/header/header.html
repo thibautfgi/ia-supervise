@@ -1,0 +1,37 @@
+<header class="header" [class.scrolled]="scrolled()">
+  <div class="container header__inner">
+    <a routerLink="/" class="brand" (click)="closeMenu()">
+      <span class="brand__mark">&#9716;</span>
+      <span class="brand__text">TimeTravel<span class="brand__accent">Agency</span></span>
+    </a>
+
+    <nav class="nav" [class.open]="menuOpen()">
+      @for (item of navItems; track item.fragment) {
+        <a
+          routerLink="/"
+          [fragment]="item.fragment"
+          class="nav__link"
+          (click)="closeMenu()"
+          >{{ item.label }}</a
+        >
+      }
+      <a
+        routerLink="/"
+        fragment="reservation"
+        class="btn btn-primary nav__cta"
+        (click)="closeMenu()"
+        >Reserver un voyage</a
+      >
+    </nav>
+
+    <button
+      class="burger"
+      [class.open]="menuOpen()"
+      (click)="toggleMenu()"
+      [attr.aria-label]="menuOpen() ? 'Fermer le menu' : 'Ouvrir le menu'"
+      aria-controls="main-nav"
+    >
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
