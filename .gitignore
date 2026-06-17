@@ -1,0 +1,23 @@
+# Dependances
+node_modules/
+ai-front/node_modules/
+
+# Builds
+ai-front/dist/
+ai-front/.angular/
+ai-moteur/target/
+
+# Secrets / env
+.env
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

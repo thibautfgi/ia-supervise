@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "Bash(ng version *)",
+      "Bash(java --version)",
+      "Bash(mvn --version)",
+      "Bash(git --version)",
+      "Bash(docker --version)"
+    ]
+  }
+}
